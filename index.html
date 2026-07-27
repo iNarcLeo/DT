@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشؤون الإدارية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="at-logo">
+        <img src="animated AT GIF.gif" alt="AT Logo">
+    </div>
+    <div class="mechanic-logo">
+        <img src="logo grey.png" alt="Mechanic Logo">
+    </div>
+    <div class="container">
+        <header>
+            <h1>الشؤون الإدارية</h1>
+        </header>
+
+        <!-- Internal Leaves Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('internalLeave')">
+                <h2>الإجازات الداخلية 🧳</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="internalLeave">
+            <div class="form-group">
+                <label>الإجازة لمن؟</label>
+                <select id="leaveFor">
+                    <option value="فني">فني</option>
+                    <option value="مشرف">مشرف</option>
+                    <option value="مكافأة قيادية">مكافأة قيادية</option>
+                    <option value="إجازة متميز الأسبوع">إجازة متميز الأسبوع</option>
+                    <option value="إجازة تاجر">إجازة تاجر</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>المخاطَب في الرسالة</label>
+                <select id="leaveRecipient">
+                    <option value="المشرف المحترم">المشرف المحترم</option>
+                    <option value="الفني المحترم">الفني المحترم</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الكوبي ايدي</label>
+                <input type="text" id="leaveCopyId" placeholder="أدخل الكوبي ايدي">
+            </div>
+            <div class="form-group">
+                <label>المدة (بالساعات)</label>
+                <input type="number" id="leaveHours" placeholder="عدد الساعات">
+            </div>
+            <div class="form-group">
+                <label>الرصيد المتبقي (بالساعات)</label>
+                <input type="number" id="leaveRemaining" placeholder="الرصيد المتبقي">
+            </div>
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 10px;">
+                    تعديل الوقت يدوياً
+                    <span class="toggle-icon" id="toggleDateTime" onclick="toggleDateTimeFields()" title="انقر للتعديل اليدوي">⏰</span>
+                </label>
+                <div id="dateTimeFields" style="display: none;">
+                    <div class="form-group">
+                        <label>وقت بدء الإجازة</label>
+                        <input type="time" id="leaveStartTime">
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="generateLeave()">إنشاء الإجازة 📋</button>
+            <button class="btn-secondary" onclick="copyLeaveResult()">نسخ النتيجة</button>
+            <div class="result" id="leaveResult"></div>
+            </div>
+        </section>
+
+        <!-- Assignment Forms Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('assignment')">
+                <h2>نماذج الانتدابات 🧾</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="assignment">
+            <div class="form-group">
+                <label>الإنتداب لـ ؟</label>
+                <select id="assignFor">
+                    <option value="مشرف">مشرف</option>
+                    <option value="فني">فني</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الكوبي ايدي</label>
+                <input type="text" id="assignCopyId" placeholder="أدخل الكوبي ايدي">
+            </div>
+            <div class="form-group">
+                <label>القطاع المنتدب له</label>
+                <select id="assignSector">
+                    <option value="آمن الطرق">آمن الطرق</option>
+                    <option value="آمن المنشآت">آمن المنشآت</option>
+                    <option value="حرس الحدود">حرس الحدود</option>
+                    <option value="الهلال الأحمر">الهلال الأحمر</option>
+                    <option value="آمن عام">آمن عام</option>
+                    <option value="قوات الطؤارئ">قوات الطؤارئ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>المدة (بالأيام)</label>
+                <input type="text" id="assignDays" inputmode="numeric" autocomplete="off" placeholder="عدد الأيام" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')">
+            </div>
+            <button class="btn-primary" onclick="generateAssignment()">إنشاء الانتداب 📋</button>
+            <button class="btn-secondary" onclick="copyAssignResult()">نسخ النتيجة</button>
+            <div class="result" id="assignResult"></div>
+            </div>
+        </section>
+
+        <!-- Resignation Form Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('resignation')">
+                <h2>نموذج الاستقالة📞</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="resignation">
+            <div class="form-group">
+                <label>استقالة لمن ؟</label>
+                <select id="resignType">
+                    <option value="متدرب">مستوى متدرب</option>
+                    <option value="1">مستوى 1</option>
+                    <option value="2">مستوى 2</option>
+                    <option value="3">مستوى 3</option>
+                    <option value="4">مستوى 4</option>
+                    <option value="مشرف">استقالة مشرف من 4-6</option>
+                    <option value="تقاعد">تقاعد مستوى 7-9</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الكوبي ايدي</label>
+                <input type="text" id="resignCopyId" placeholder="أدخل الكوبي ايدي">
+            </div>
+            <div class="form-group">
+                <label>رقم المستوى</label>
+                <input type="text" id="resignLevel" placeholder="رقم المستوى">
+            </div>
+            <div class="form-group">
+                <label>اسم و كود (كتابة)</label>
+                <input type="text" id="resignName" placeholder="مثال: تركي الغامدي (G-037)">
+            </div>
+            <div class="form-group">
+                <label>كوبي ايدي للموافقة/التوقيع</label>
+                <input type="text" id="resignSignId" placeholder="كوبي ايدي للموافقة">
+            </div>
+            <div class="form-group" id="resignInvoiceGroup">
+                <label>رابط المخالفة</label>
+                <input type="url" id="resignInvoiceLink" placeholder="أدخل رابط المخالفة">
+            </div>
+            <button class="btn-primary" onclick="generateResignation()">إنشاء الرسالة 📋</button>
+            <button class="btn-secondary" onclick="copyResignResult()">نسخ النتيجة</button>
+            <div class="result" id="resignResult"></div>
+            </div>
+        </section>
+
+        <!-- Authorized Resignation Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('authResignation')">
+                <h2>استقالة المعتمد ✅</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="authResignation">
+            <div class="form-group">
+                <label>نوع الاستقالة</label>
+                <select id="authResignType">
+                    <option value="متدرب-1">استقالة بمستوى (متدرب & 1)</option>
+                    <option value="2+">مستوى 2 او اعلى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>منشن للمعتمد (الكوبي ايدي)</label>
+                <input type="text" id="authResignMention" placeholder="الكوبي ايدي">
+            </div>
+            <div class="form-group" id="authLevelGroup">
+                <label>رقم المستوى (2 أو اعلى)</label>
+                <input type="text" id="authResignLevel" placeholder="رقم المستوى">
+            </div>
+            <div class="form-group">
+                <label>اسم و كود المعتمد (كتابة)</label>
+                <input type="text" id="authResignName" placeholder="اسم و كود">
+            </div>
+            <div class="form-group">
+                <label>منشن لنفسك مسؤول في اعطاء الاذن</label>
+                <input type="text" id="authResignSelf" placeholder="كوبي ايدي">
+            </div>
+            <button class="btn-primary" onclick="generateAuthResignation()">إنشاء 📋</button>
+            <button class="btn-secondary" onclick="copyAuthResignResult()">نسخ</button>
+            <div class="result" id="authResignResult"></div>
+        </section>
+
+        <!-- Violations Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('violations')">
+                <h2>المخالفات📋</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="violations">
+            <div class="form-group">
+                <label>الكوبي ايدي</label>
+                <input type="text" id="violationCopyId" placeholder="أدخل الكوبي ايدي">
+            </div>
+            <div class="form-group">
+                <label>إسم المخالف وكوده</label>
+                <input type="text" id="violationNameCode" placeholder="مثال : داليا الغامدي [G-039]">
+            </div>
+            <div class="form-group">
+                <label>رقم الإنذار الوظيفي</label>
+                <select id="violationWarning" onchange="toggleFineInput()">
+                    <option value="شفهي">شفهي</option>
+                    <option value="اول">اول</option>
+                    <option value="ثاني">ثاني</option>
+                    <option value="نهائي">نهائي</option>
+                </select>
+            </div>
+            <div class="form-group" id="violationHasFineGroup" style="display: none;">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="violationHasFine" onchange="toggleFineInput()">
+                    <label for="violationHasFine">هل يوجد غرامه ؟</label>
+                </div>
+            </div>
+            <div class="form-group" id="violationFineGroup" style="display: none;">
+                <label>قيمة الغرامة</label>
+                <input type="text" id="violationFine" placeholder="أدخل قيمة الغرامة">
+            </div>
+            <div class="form-group">
+                <label>كوبي ايدي المشرف</label>
+                <input type="text" id="violationSupervisor" placeholder="كوبي ايدي المشرف">
+            </div>
+            <div class="form-group">
+                <label>المخالفات</label>
+                <select id="violationDetails">
+                    <option value="">اختر المخالفة</option>
+                    <option value="التهرب من المحاسبة">التهرب من المحاسبة</option>
+                    <option value="التهرب الوظيفي">التهرب الوظيفي</option>
+                    <option value="عدم احترام زملائه الفنيين او القيادات او المشرفين">عدم احترام زملائه الفنيين او القيادات او المشرفين</option>
+                    <option value="استخدام خواص الميكانيك للمصلحة الشخصية">استخدام خواص الميكانيك للمصلحة الشخصية</option>
+                    <option value="إثارة الجدل بالشات العام او رسائل الميكانيك">إثارة الجدل بالشات العام او رسائل الميكانيك</option>
+                    <option value="أي تلاعب بالفواتير">أي تلاعب بالفواتير</option>
+                    <option value="التدبيل: استخراج مركبات او استئجار دباب بهدف الحجز - الطلب من صديق اخراج مركبات بهدف حجزها - حجز نفس المركبة لأكثر من مره">التدبيل: استخراج مركبات او استئجار دباب بهدف الحجز - الطلب من صديق اخراج مركبات بهدف حجزها - حجز نفس المركبة لأكثر من مره</option>
+                    <option value="الإجرام بوظيفة الميكانيك">الإجرام بوظيفة الميكانيك</option>
+                    <option value="دخول غير شرعي أو تلاعب بالعمر">دخول غير شرعي أو تلاعب بالعمر</option>
+                    <option value="تواجد في مدن اخرى">تواجد في مدن اخرى</option>
+                    <option value="الخروج من غرفة الموجه دون تسليم جميع المهام الميدانية ( الموجه + النائب + الإتصالات)">الخروج من غرفة الموجه دون تسليم جميع المهام الميدانية ( الموجه + النائب + الإتصالات)</option>
+                    <option value="دخول موجه الرقابة والتفتيش">دخول موجه الرقابة والتفتيش</option>
+                    <option value="السجن الرقابي">السجن الرقابي</option>
+                    <option value="عدم احترام افراد القطاعات و المواطنين - التهرب من تنبيهات المشرف">عدم احترام افراد القطاعات و المواطنين - التهرب من تنبيهات المشرف</option>
+                    <option value="التصديم المتعمد لغرض تعديل المركبه">التصديم المتعمد لغرض تعديل المركبه</option>
+                    <option value="عدم الجدية بالميدان">عدم الجدية بالميدان</option>
+                    <option value="تخطي مراجع">تخطي مراجع</option>
+                    <option value="تعديل و تزويد المركبات التي تملك اكسسوارات أو أكسترا اسلحة">تعديل و تزويد المركبات التي تملك اكسسوارات أو أكسترا اسلحة</option>
+                    <option value="فحص او تعديل و تزويد المركبات في خارج اوقات الافتتاح">فحص او تعديل و تزويد المركبات في خارج اوقات الافتتاح</option>
+                    <option value="التلاعب في مسارات التعديل و التزويد">التلاعب في مسارات التعديل و التزويد</option>
+                    <option value="مخالفة قوانين التعديل و التزويد (تعديل مركبة بدون توجيه)">مخالفة قوانين التعديل و التزويد (تعديل مركبة بدون توجيه)</option>
+                    <option value="مخالفة قوانين التعديل و التزويد">مخالفة قوانين التعديل و التزويد</option>
+                    <option value="مخالفة قوانين التعديل و التزويد (عدم مراجعة التقرير بعد ارساله)">مخالفة قوانين التعديل و التزويد (عدم مراجعة التقرير بعد ارساله)</option>
+                    <option value="حيازه سلاح او ممنوعات">حيازه سلاح او ممنوعات</option>
+                    <option value="الصفع او الضرب">الصفع او الضرب</option>
+                    <option value="الإنتداب وقت التوظيف">الإنتداب وقت التوظيف</option>
+                    <option value="دخول روم الكادر النسائي">دخول روم الكادر النسائي</option>
+                    <option value="التدخل في الشؤون الأداريه">التدخل في الشؤون الأداريه</option>
+                    <option value="تعديل الزي الرسمي للقطاع">تعديل الزي الرسمي للقطاع</option>
+                    <option value="مخالفة قوانين حجز المركبات">مخالفة قوانين حجز المركبات</option>
+                    <option value="الإعتراض على الترقية او مخالفة بدون التحقق من اكمال الشروط">الإعتراض على الترقية او مخالفة بدون التحقق من اكمال الشروط</option>
+                    <option value="فتح تكت اجازة غير مطابقة للشروط - فتح تكت بعد الانتهاء من الدوره">فتح تكت اجازة غير مطابقة للشروط - فتح تكت بعد الانتهاء من الدوره</option>
+                    <option value="التاخر في العودة من الاجازة الداخلية - تغيير الوظيفة قبل ابتداء الاجازة الداخلية">التاخر في العودة من الاجازة الداخلية - تغيير الوظيفة قبل ابتداء الاجازة الداخلية</option>
+                    <option value="تسطيح مركبتين فوق السطحة">تسطيح مركبتين فوق السطحة</option>
+                    <option value="التهرب من استلام مهام الموجه او نائب الموجه او مركز الإتصالات">التهرب من استلام مهام الموجه او نائب الموجه او مركز الإتصالات</option>
+                    <option value="انزال السطحة اثناء القيادة">انزال السطحة اثناء القيادة</option>
+                    <option value="تخطي مراجع في الراديو">تخطي مراجع في الراديو</option>
+                    <option value="عدم الإستجابه للإستدعاء من قبل المشرفين خلال 24 ساعة">عدم الإستجابه للإستدعاء من قبل المشرفين خلال 24 ساعة</option>
+                    <option value="عدم اخذ كود 7 و التأفيك">عدم اخذ كود 7 و التأفيك</option>
+                    <option value="التوجه للأماكن المحظوره دون توجيه">التوجه للأماكن المحظوره دون توجيه</option>
+                    <option value="القيادة المتهورة">القيادة المتهورة</option>
+                    <option value="عدم مطابقة الإسم + الإسم في فايف ام">عدم مطابقة الإسم + الإسم في فايف ام</option>
+                    <option value="عبور نداء استغائة بدون طلب الإذن - التسطيح داخل نداء الاستغاثة">عبور نداء استغائة بدون طلب الإذن - التسطيح داخل نداء الاستغاثة</option>
+                    <option value="اهمال مركبة">اهمال مركبة</option>
+                    <option value="عدم الاستجابة على الراديو - عدم تطبيق توجيهات الموجه او النائب - عدم الالتزام في بروتوكولات الراديو و الإنضباط في التوجيه و الدردشه في الراديو">عدم الاستجابة على الراديو - عدم تطبيق توجيهات الموجه او النائب - عدم الالتزام في بروتوكولات الراديو و الإنضباط في التوجيه و الدردشه في الراديو</option>
+                    <option value="عدم الإلتزام في قائمة اسعار الكراج">عدم الإلتزام في قائمة اسعار الكراج</option>
+                    <option value="اخذ كود 7 و عدم الرجوع بعد الوقت المحدد">اخذ كود 7 و عدم الرجوع بعد الوقت المحدد</option>
+                    <option value="عدم تسجيل الدخول في الوظيفة">عدم تسجيل الدخول في الوظيفة</option>
+                    <option value="البقاء في روم الكراج">البقاء في روم الكراج</option>
+                    <option value="عدم دخول الموجة">عدم دخول الموجة</option>
+                    <option value="ايقاف السطحة في منتصف الطريق لتسطيح المركبات">ايقاف السطحة في منتصف الطريق لتسطيح المركبات</option>
+                    <option value="الكتابه اثناء المنع">الكتابه اثناء المنع</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="generateViolation()">إنشاء الإنذار 📋</button>
+            <button class="btn-secondary" onclick="copyViolationResult()">نسخ النتيجة</button>
+            <div class="result" id="violationResult"></div>
+            </div>
+        </section>
+
+        <!-- External Leave Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('extLeave')">
+                <h2>نموذج إجازة خارجية✈️</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="extLeave">
+            <div class="form-group">
+                <label>نوع المعاملة</label>
+                <select id="extLeaveType">
+                    <option value="إجازة خارجية">إجازة خارجية</option>
+                    <option value="سجلات الموظفين - إجازة خارجية">سجلات الموظفين - إجازة خارجية</option>
+                    <option value="سجلات الموظفين - كسر الاجازة الخارجية">سجلات الموظفين - كسر الاجازة الخارجية</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الاجازة لمن؟</label>
+                <select id="extLeaveFor">
+                    <option value="فني">فني</option>
+                    <option value="مشرف">مشرف</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الكوبي ايدي</label>
+                <input type="text" id="extLeaveCopyId" placeholder="أدخل الكوبي ايدي">
+            </div>
+            <div class="form-group" id="extLeaveDaysGroup">
+                <label>مدة الاجازة (بالأيام)</label>
+                <input type="number" id="extLeaveDays" placeholder="عدد الأيام">
+            </div>
+            <button class="btn-primary" onclick="generateExtLeave()">إنشاء</button>
+            <button class="btn-secondary" onclick="copyExtLeaveResult()">نسخ</button>
+            <div class="result" id="extLeaveResult"></div>
+            </div>
+        </section>
+
+        <!-- Supervision Reports Section -->
+        <section class="form-section">
+            <button class="section-header" onclick="toggleSection('supervisionReport')">
+                <h2>تقارير الإشراف ✍️</h2>
+                <span class="toggle-icon-section">▼</span>
+            </button>
+            <div class="section-content" id="supervisionReport">
+            <div class="form-group" style="display: flex; gap: 20px; direction: rtl; align-items: flex-start;">
+                <div style="flex: 1;">
+                    <label>رقم التقرير</label>
+                    <input type="text" id="reportNumber" placeholder="أدخل رقم التقرير">
+                </div>
+                <div style="flex: 1;">
+                    <label>رابط تسليم التقرير</label>
+                    <input type="text" id="reportSubmissionLink" placeholder="رابط تسليم التقرير">
+                </div>
+                <div style="flex: 1;">
+                    <label>تقرير الفني</label>
+                    <input type="text" id="reportTechnician" placeholder="تقرير الفني">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>الساعه</label>
+                <div style="display: flex; gap: 10px; direction: rtl; align-items: center;">
+                    <div style="display: flex; gap: 5px; direction: rtl; flex: 1; align-items: center;">
+                        <input type="text" id="reportTimeFrom" placeholder="من" style="flex: 1;">
+                        <select id="reportTimeFromPeriod" style="width: 60px;">
+                            <option value="ص">ص</option>
+                            <option value="م">م</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 5px; direction: rtl; flex: 1; align-items: center;">
+                        <input type="text" id="reportTimeTo" placeholder="إلى" style="flex: 1;">
+                        <select id="reportTimeToPeriod" style="width: 60px;">
+                            <option value="ص">ص</option>
+                            <option value="م">م</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 1: 3 boxes -->
+            <div class="form-group" style="display: flex; gap: 20px; direction: rtl; align-items: flex-start; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <div id="leadershipContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportLeadership_1" placeholder="القيادة" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addLeadershipField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="generalSupervisionContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportGeneralSupervision_1" placeholder="اشراف عام" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addGeneralSupervisionField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="areaSupervisionContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportAreaSupervision_1" placeholder="اشراف المناطق" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addAreaSupervisionField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 2: 3 boxes -->
+            <div class="form-group" style="display: flex; gap: 20px; direction: rtl; align-items: flex-start; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <div id="authorizedPlayerContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <div style="display: flex; gap: 5px; direction: ltr; align-items: center; flex: 1;">
+                                <select id="reportAuthorizedPlayerLetter_1" style="width: 80px; font-size: 1.1rem; padding: 15px;">
+                                    <option value="">اختر</option>
+                                    <option value="A">A</option>
+                                    <option value="F">F</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="E">E</option>
+                                    <option value="H">H</option>
+                                    <option value="P">P</option>
+                                    <option value="R">R</option>
+                                </select>
+                                <input type="text" id="reportAuthorizedPlayer_1" placeholder="لاعب معتمد" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            </div>
+                            <button type="button" class="btn-secondary" onclick="addAuthorizedPlayerField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="garageSupervisorContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportGarageSupervisor_1" placeholder="المشرف المتواجد بروم الكراج" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addGarageSupervisorField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="fieldGuideContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportFieldGuide_1" placeholder="كوبي ايدي الموجه الميداني" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addFieldGuideField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Row 3: 3 boxes -->
+            <div class="form-group" style="display: flex; gap: 20px; direction: rtl; align-items: flex-start; margin-bottom: 30px;">
+                <div style="flex: 1;">
+                    <div id="deputyFieldGuideContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportDeputyFieldGuide_1" placeholder="كوبي ايدي نائب الموجه" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addDeputyFieldGuideField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="communicationsCenterContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportCommunicationsCenter_1" placeholder="كوبي ايدي مركز الإتصالات" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addCommunicationsCenterField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex: 1;">
+                    <div id="portTechnicianContainer">
+                        <div style="display: flex; gap: 10px; align-items: flex-end; direction: rtl; margin-bottom: 10px;">
+                            <input type="text" id="reportPortTechnician_1" placeholder="كوبي ايدي فني الميناء" style="flex: 1; font-size: 1.1rem; padding: 15px;">
+                            <button type="button" class="btn-secondary" onclick="addPortTechnicianField()" style="background: #000; color: #fff; padding: 15px 20px; font-size: 1rem; height: fit-content;">إضافة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="generateSupervisionReport()">إنشاء التقرير 📋</button>
+            <button class="btn-secondary" onclick="copySupervisionResult()">نسخ النتيجة</button>
+            <div class="result" id="supervisionResult"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
